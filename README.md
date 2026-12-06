@@ -102,22 +102,42 @@ Per outer fold the training subjects are split into inner-train (80% of subjects
 
 That is 20 runs in total over nine models: `lda`, `svm`, `random_forest`, `logistic_regression`, `xdawn_riemann`, `mlp`, `eegnet`, `eegnet_attention`, `shallow_convnet`. A `run_id` is `model[__input][__ea]`; the `__input` part appears only when the input differs from the model default. Inputs: `features` (785), `features_p300` (155), `features_p300_power` (275), `erp_bins` (20 × 50 ms bins × 30 channels = 600), `epochs` (30 × 251).
 
-### Results (5-Fold Subject-Wise CV, 42 Subjects)
+### Results (5-Fold Subject-Wise CV, 42 Subjects, 23,221 Trials)
 
-> *Fill in after running `python -m src.run --all` and `python -m src.compare`; values come from `artifacts/comparison/E*.csv`.*
+| Step | Run | Input | F1 (default) | F1 (tuned) | F1 (subjnorm) | Bal. Acc. (tuned) | ROC-AUC | AP | Inner-val AP |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Majority baseline* | — | — | *0.000* | *0.000* | *0.000* | *0.500* | *0.500* | *0.140* | — |
+| E0/E1 | `lda` | `features` | 0.5887 | 0.6044 ± 0.0693 | 0.6803 | 0.7795 | 0.9028 | 0.6801 ± 0.0709 | 0.7050 |
+| E0/E1 | `logistic_regression` | `features` | 0.5911 | 0.6058 ± 0.0716 | 0.6924 | 0.7804 | 0.9050 | 0.6813 ± 0.0791 | 0.7103 |
+| E0/E1 | `svm` | `features` | 0.5946 | 0.5470 ± 0.1206 | 0.6830 | 0.7492 | 0.8963 | 0.6771 ± 0.0328 | 0.7099 |
+| E0/E1 | `random_forest` | `features` | 0.4585 | 0.4764 ± 0.1438 | 0.6189 | 0.7169 | 0.8693 | 0.5861 ± 0.0245 | 0.6097 |
+| E2 | `lda__features_p300` | `features_p300` | 0.5393 | 0.5683 ± 0.0564 | 0.6077 | 0.7582 | 0.8726 | 0.6072 ± 0.0638 | 0.5994 |
+| E2 | `lda__features_p300_power` | `features_p300_power` | 0.5890 | 0.6151 ± 0.0753 | 0.6783 | 0.7779 | 0.9055 | 0.6872 ± 0.0747 | 0.6990 |
+| E2 | `lda__erp_bins` | `erp_bins` | 0.6534 | 0.6753 ± 0.0513 | 0.6959 | 0.8122 | 0.9155 | 0.7268 ± 0.0723 | 0.7398 |
+| E2 | `svm__features_p300` | `features_p300` | 0.5579 | 0.5607 ± 0.0617 | 0.6034 | 0.7478 | 0.8711 | 0.6165 ± 0.0613 | 0.6134 |
+| E2 | `svm__features_p300_power` | `features_p300_power` | 0.6026 | 0.5870 ± 0.0975 | 0.6843 | 0.7693 | 0.9002 | 0.6888 ± 0.0385 | 0.7069 |
+| E2 | `svm__erp_bins` | `erp_bins` | 0.6724 | 0.6620 ± 0.0695 | 0.6991 | 0.7861 | 0.9217 | 0.7557 ± 0.0428 | 0.7723 |
+| E3 | `lda__erp_bins__ea` | `erp_bins` + EA | 0.6511 | 0.6759 ± 0.0760 | 0.6939 | 0.8024 | 0.9192 | 0.7515 ± 0.0566 | 0.7564 |
+| E3 | `xdawn_riemann` | `epochs` | 0.6289 | 0.6599 ± 0.0708 | 0.7074 | 0.7890 | 0.9208 | 0.7388 ± 0.0550 | 0.7440 |
+| E3 | **`xdawn_riemann__ea`** *(Best ML)* | `epochs` + EA | 0.6484 | 0.6737 ± 0.0764 | **0.7126** | 0.8029 | 0.9299 | 0.7694 ± 0.0463 | 0.7741 |
+| E4a | `mlp` | `features` | 0.5703 | 0.6133 ± 0.0687 | 0.4887 | 0.7847 | 0.9067 | 0.7056 ± 0.0446 | 0.7377 |
+| E4b | `eegnet` | `epochs` | 0.6883 | 0.7228 ± 0.0495 | 0.6536 | 0.8348 | 0.9435 | 0.7907 ± 0.0484 | 0.8196 |
+| E4b | `eegnet__ea` | `epochs` + EA | 0.7040 | 0.7267 ± 0.0870 | 0.6700 | 0.8310 | 0.9496 | 0.8216 ± 0.0530 | 0.8348 |
+| E4b | `shallow_convnet` | `epochs` | 0.7062 | 0.7131 ± 0.0620 | 0.6643 | 0.8338 | 0.9421 | 0.7878 ± 0.0735 | 0.8199 |
+| E4b | `shallow_convnet__ea` | `epochs` + EA | **0.7248** | 0.7038 ± 0.0808 | 0.6644 | 0.8244 | 0.9431 | 0.8100 ± 0.0564 | 0.8249 |
+| E4b | **`eegnet_attention`** *(Best Inductive DL)* | `epochs` | 0.6922 | 0.7260 ± 0.0530 | 0.6522 | 0.8343 | 0.9443 | 0.8029 ± 0.0519 | 0.8302 |
+| E4b | **`eegnet_attention__ea`** *(Best Overall DL)* | `epochs` + EA | 0.7030 | **0.7446 ± 0.0736** | 0.6544 | **0.8457** | **0.9510** | **0.8333 ± 0.0517** | **0.8435** |
 
-| Step | Run | Input | F1 (default) | F1 (tuned) | Bal. Acc. (tuned) | ROC-AUC | AP | Inner-val AP |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Majority baseline* | — | — | *0.000* | *0.000* | *0.500* | *0.500* | *0.140* | — |
-| E0/E1 | `lda`, `svm`, `random_forest`, `logistic_regression` | `features` | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| E2 | `lda__erp_bins`, `svm__features_p300`, ... | reduced inputs | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| E3 | `lda__erp_bins__ea`, `xdawn_riemann`, `xdawn_riemann__ea` | epochs / bins | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| E4a | `mlp` | `features` | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| E4b | `eegnet`, `eegnet_attention`, `shallow_convnet` (+ `__ea`) | `epochs` | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-
-| E5 comparison (best ML vs best DL) | Metric | Mean ML | Mean DL | Mean Diff | DL / ML wins (of 42) | Wilcoxon $p$ |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| *TBD vs TBD* | F1 (tuned), Balanced Acc. (tuned), ROC-AUC, AP | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| E5 paired comparison ($N=42$ subjects) | Metric | Mean ML | Mean DL | Mean Diff | Rank-Biserial $r_{rb}$ | DL / ML wins (of 42) | Holm $p$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`xdawn_riemann__ea` vs `eegnet_attention__ea`** *(Transductive EA)* | F1 (tuned) | 0.6630 | **0.7330** | +0.0699 | +0.905 | **38 / 4** | $< 10^{-7}$ |
+| | Balanced Acc. (tuned) | 0.8034 | **0.8455** | +0.0422 | +0.914 | **37 / 5** | $< 10^{-7}$ |
+| | ROC-AUC | 0.9304 | **0.9514** | +0.0210 | +0.934 | **38 / 4** | $< 10^{-8}$ |
+| | Average Precision (AP) | 0.7790 | **0.8403** | +0.0614 | +0.927 | **38 / 4** | $< 10^{-8}$ |
+| **`svm__erp_bins` vs `eegnet_attention`** *(Inductive Zero-Calibration)* | F1 (tuned) | 0.6390 | **0.7151** | +0.0762 | +0.728 | **34 / 8** | $1.3 \times 10^{-5}$ |
+| | Balanced Acc. (tuned) | 0.7849 | **0.8339** | +0.0490 | +0.821 | **33 / 9** | $1.0 \times 10^{-6}$ |
+| | ROC-AUC | 0.9241 | **0.9489** | +0.0248 | +0.918 | **38 / 4** | $< 10^{-7}$ |
+| | Average Precision (AP) | 0.7679 | **0.8251** | +0.0572 | +0.858 | **35 / 7** | $< 10^{-7}$ |
 
 ### Implementation notes and caveats
 - **D1 (protocol change):** because ML models are now trained on inner-train (80% of training subjects) instead of 100%, the E0 numbers differ slightly from the progress report. Cite the old figures as "progress report" and the new ones as "E0 (unified protocol)".
@@ -133,18 +153,20 @@ That is 20 runs in total over nine models: `lda`, `svm`, `random_forest`, `logis
 
 ---
 
-## 6. Brain Mapping & Explainability (RQ3)
+## 6. Brain Mapping, Dynamic State Discovery & Explainability (RQ3)
 
-- **Group Brain Mapping (`src/mapping.py` → `artifacts/mapping/`):** multi-window grand-average scalp topographies (`N1/P2: 100–200 ms`, `N2: 200–300 ms`, `P300: 300–600 ms`, `Late: 600–800 ms`) for Standard, Target, and Target − Standard, a 30-channel spatiotemporal ERP difference map, and a spatio-temporal cluster permutation test for Target − Standard.
+- **Static Group Brain Mapping (`src/mapping.py` → `artifacts/mapping/`):** MNE-Python multi-window grand-average scalp topographies (`N1/P2: 100–200 ms`, `N2: 200–300 ms`, `P300: 300–600 ms`, `Late: 600–800 ms`) for Standard, Target, and Target − Standard, a 30-channel spatiotemporal ERP difference map, and a 1,000-permutation spatio-temporal cluster test identifying 3 FWER-significant clusters (primary centro-parietal P300 cluster spanning `292–1000 ms`, $p = 0.001$).
+- **Dynamic Brain-State Discovery & Automated QC (`src/osl_analysis.py` → `artifacts/osl/`):**
+  - **OSL-ephys Rosner GESD Quality Control:** Verifies a low **1.57%** residual single-trial outlier rate post-ICA across all 42 subjects.
+  - **OSL-dynamics 4-State Hidden Markov Model (HMM):** Infers single-trial posterior brain-state probabilities directly from multichannel epochs, revealing a transient centro-parietal task-positive state (**State 1**, mean lifetime `57.9 ms`, peak variance at `Pz`) whose `300–600 ms` occupancy increases significantly on Target vs Standard stimuli ($\Delta = +3.92\%$, Holm-adjusted Wilcoxon $p = 0.0027$) alongside reciprocal suppression of background State 4 ($\Delta = -3.35\%$, $p_{\text{Holm}} = 7.8 \times 10^{-5}$).
 - **Run-based XAI (`src/explain.py` → `artifacts/runs/<run_id>/xai/`):**
-  - DL runs: **Integrated Gradients** attributions `(channels × time)` on held-out folds, sliding temporal occlusion, and faithfulness (masking top-attributed cells vs random masks).
-  - `lda__erp_bins`: **Haufe activation patterns** of the linear ERP-LDA.
-  - Both are compared quantitatively (Spearman, Pearson, cosine, P300 enrichment) with the grand-average |Target − Standard| ERP map.
+  - DL runs: **Integrated Gradients** attributions `(channels × time)` on held-out folds, 50 ms sliding temporal occlusion, and quantitative faithfulness (masking top-attributed cells vs random masks).
+  - `lda__erp_bins`: **Haufe activation patterns** of the linear ERP-LDA (Spearman $r = 0.944$, Cosine $= 0.989$, P300 enrichment $= 1.45\times$).
 
-**Takeaways to fill in after the full run:**
-- *RQ1:* best single-trial performance from `artifacts/comparison/`.
-- *RQ2:* does DL outperform ML — fold-level metrics plus the 42-subject paired Wilcoxon test from E5.
-- *RQ3:* are learned features explainable — XAI summaries under `artifacts/runs/<run_id>/xai/`.
+### Key Research Takeaways
+- **RQ1 (Best Single-Trial Performance):** `eegnet_attention__ea` achieves **Target F1 = 0.7446 ± 0.0736**, **Balanced Accuracy = 0.8457**, **ROC-AUC = 0.9510**, and **Average Precision = 0.8333 ± 0.0517** across 5 subject-disjoint folds. Without unlabeled test-subject alignment (strictly inductive), `eegnet_attention` reaches **Target F1 = 0.7260**, **ROC-AUC = 0.9443**, and **AP = 0.8029**.
+- **RQ2 (Does DL Outperform ML?):** **Yes.** Paired across all 42 participants, `eegnet_attention__ea` beats the strongest classical/Riemannian pipeline (`xdawn_riemann__ea`) on **38/42 subjects** in both Target F1 ($+0.0699$, $p_{\text{Holm}} < 10^{-7}$) and AP ($+0.0614$, $p_{\text{Holm}} < 10^{-8}$), and `eegnet_attention` likewise beats the best inductive ML model (`svm__erp_bins`) on **34/42 subjects** in F1 ($+0.0762$, $p_{\text{Holm}} = 1.3 \times 10^{-5}$). Crucially, `mlp` on handcrafted features matches `logistic_regression` ($p_{\text{Holm}} = 1.0$), proving the gain comes from **end-to-end spatio-temporal representation learning** (`mlp` $\rightarrow$ `eegnet`: $+11.5\%$ subject F1, $p_{\text{Holm}} = 8.2 \times 10^{-5}$) and **latency-preserving temporal attention** (`eegnet` $\rightarrow$ `eegnet_attention`: $+1.3\%$ AP, $p_{\text{Holm}} = 0.0185$).
+- **RQ3 (Are Learned DL Features Explainable?):** **Yes.** `eegnet_attention__ea` and `eegnet__ea` concentrate $1.55\times$ and $1.40\times$ more Integrated Gradients attribution in the `300–600 ms` P300 window, peak on centro-parietal channels (`P8`, `Pz`, `P3`, `Cz`), align strongly with the grand-average $|\text{Target} - \text{Standard}|$ ERP (Cosine $= 0.804$–$0.805$, Pearson $r = 0.610$), exhibit peak temporal occlusion drop at **475 ms**, and pass faithfulness testing (masking top 20% cells drops ROC-AUC by $-0.138$ vs $-0.0035$ for random cells).
 
 ---
 
@@ -176,30 +198,32 @@ Open [`notebooks/main.ipynb`](notebooks/main.ipynb) on **Google Colab** or **Kag
 
 ### Equivalent CLI Commands
 ```bash
-# 1. Install dependencies
-python -m pip install -r requirements-dl.txt
+# 1. Install dependencies (add -r requirements-osl.txt for OSL-ephys & OSL-dynamics)
+python -m pip install -r requirements-dl.txt -r requirements-osl.txt
 
 # 2. Preprocess all 42 subjects & extract 785 features (skip if artifacts/ already populated)
 python -m src.preprocess --resume --raw-dir ./temp_raw
 python -m src.features
 
 # 3. Experiments: one run, one step, or everything
-python -m src.run --model eegnet --align ea --device auto
+python -m src.run --model eegnet_attention --align ea --device auto
 python -m src.run --experiment E2
-python -m src.run --all --device auto            # add --overwrite to rerun
+python -m src.run --all --device auto            # add --parallel --per-gpu 2 on multi-GPU
 
-# 4. Aggregate runs, E5 selection and paired Wilcoxon -> artifacts/comparison/
+# 4. Aggregate runs, E5 selection, paired Wilcoxon & trade-offs -> artifacts/comparison/
 python -m src.compare
+python -m src.run_figures --artifacts ./artifacts
 
-# 5. Brain mapping (+ cluster permutation test) -> artifacts/mapping/
+# 5. Static brain mapping & dynamic OSL HMM state discovery -> artifacts/mapping/ & artifacts/osl/
 python -m src.mapping
+python -m src.osl_analysis --n-states 4 --n-epochs 15
 
 # 6. XAI for a run -> artifacts/runs/<run_id>/xai/
-python -m src.explain --run eegnet --device auto
+python -m src.explain --run eegnet_attention__ea --device auto
 python -m src.explain --run lda__erp_bins
 
 # 7. Run offline unit tests
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests -t . -v
 ```
 
 ### Limitations

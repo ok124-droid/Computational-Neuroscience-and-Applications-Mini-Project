@@ -1,6 +1,11 @@
 # Single-Trial EEG Oddball Classification: From Machine Learning Baselines to Explainable Deep Learning
 
-[![Open Notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/namkhanhdoan2305/Miniproject-Computational-NeuroScience/blob/main/notebooks/main.ipynb)
+[![Open Notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ok124-droid/mini-project-tinh-toan-than-kinh-version-2/blob/main/notebooks/main.ipynb)
+
+> **Key Deliverables in Repository:**
+> - **Full Scientific Report (PDF, 15 pages):** [`Bao_Cao_Miniproject_Tinh_Toan_Than_Kinh.pdf`](Bao_Cao_Miniproject_Tinh_Toan_Than_Kinh.pdf)
+> - **Executed 42-Subject Results Notebook:** [`notebooks/results_training.ipynb`](notebooks/results_training.ipynb)
+> - **Clean Reproducible Pipeline Notebook:** [`notebooks/main.ipynb`](notebooks/main.ipynb)
 
 A reproducible Computational Neuroscience & EEG decoding framework comparing **feature-based Machine Learning (ML)**, **EEG-specific spatial filtering (xDAWN + Riemannian Geometry)**, and **end-to-end Deep Learning (DL)** with **quantitative explainability (XAI)** under a strictly fair, leakage-free cross-subject evaluation protocol.
 
@@ -174,13 +179,17 @@ That is 20 runs in total over nine models: `lda`, `svm`, `random_forest`, `logis
 
 ### Repository Layout
 ```text
+Bao_Cao_Miniproject_Tinh_Toan_Than_Kinh.pdf  # 15-page scientific report (Vietnamese, full 42-subject study)
 configs/config.yaml
 notebooks/
-  main.ipynb                             # English notebook: data, preprocessing, one block per algorithm, comparison, XAI
-requirements.txt                         # Core EEG & ML dependencies
-requirements-dl.txt                      # PyTorch dependency for Deep Learning
+  main.ipynb                             # Clean English pipeline notebook (Colab / Kaggle / Local)
+  results_training.ipynb                 # Executed 42-subject notebook with inline figures & tables
+requirements.txt                         # Core EEG & ML dependencies (MNE, scikit-learn, pyriemann)
+requirements-dl.txt                      # PyTorch dependencies for Deep Learning
+requirements-osl.txt                     # OSL-ephys & OSL-dynamics dependencies for GESD QC & HMM states
 src/
   common.py, data.py, preprocess.py, qc.py, features.py, thresholding.py
+  osl_analysis.py                        # OSL-ephys GESD trial/sensor QC + OSL-dynamics multichannel HMM
   models/                                # lda, svm, random_forest, logistic_regression, xdawn_riemann, registry, estimators
   dl/                                    # estimator.py, explain.py, models/ (mlp, eegnet, eegnet_attention, shallow_convnet)
   cv.py, evaluation.py, experiments.py   # unified CV engine, metrics, E0-E6 definitions
@@ -188,7 +197,7 @@ src/
   explain_ml.py, xai_metrics.py          # XAI helpers
   visualize.py, model_plots.py, data_overview.py, notebook.py
 tests/
-  synthetic.py, test_pipeline.py, test_notebook.py, ... # offline unit tests on a synthetic dataset
+  synthetic.py, test_pipeline.py, test_notebook.py, test_osl_analysis.py, ... # 104 offline unit tests
 ```
 
 Outputs live under `artifacts/`: `cv_splits.json` (shared splits), `runs/<run_id>/` (`metrics.csv`, `metrics_per_fold.csv`, `metrics_per_subject.csv`, `oof_predictions.csv`, `run.json`, `done.json`, plus `history.csv` and `models/fold{k}.pt` for DL), `comparison/` (`summary.csv`, experiment tables, `wilcoxon.csv` best ML vs best DL, `wilcoxon_contrasts.csv` pre-planned contrasts with Holm correction, `bootstrap_ci.csv` subject-level 95% CIs) and `mapping/`. Threshold metrics come in three versions: default threshold, `_tuned` (F1-optimal on inner-val) and `_subjnorm` (tuned on per-subject robust-z-scored scores; transductive, like EA). A run is skipped on resume when `done.json.config_hash` matches; use `--overwrite` to force a rerun. An unfinished run saves every completed (fold, seed) under `runs/<run_id>/partial/`; re-running it with the same config continues at the next fold, and `partial/` is deleted when the run completes.

@@ -1,9 +1,9 @@
 # Single-Trial EEG Oddball Classification: From Machine Learning Baselines to Explainable Deep Learning
 
-[![Open Notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ok124-droid/mini-project-tinh-toan-than-kinh-version-2/blob/main/notebooks/main.ipynb)
+[![Open Notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ok124-droid/Computational-Neuroscience-and-Applications-Mini-Project/blob/main/notebooks/main.ipynb)
 
 > **Key Deliverables in Repository:**
-> - **Full Scientific Report (PDF, 28 pages):** [`Report_Computational_Neuroscience.pdf`](Report_Computational_Neuroscience.pdf)
+> - **Full Scientific Report (PDF, 29 pages):** [`Report_Computational_Neuroscience.pdf`](Report_Computational_Neuroscience.pdf)
 > - **Executed 42-Subject Results Notebook:** [`notebooks/results_training.ipynb`](notebooks/results_training.ipynb)
 > - **Clean Reproducible Pipeline Notebook:** [`notebooks/main.ipynb`](notebooks/main.ipynb)
 
@@ -179,7 +179,7 @@ That is 20 runs in total over nine models: `lda`, `svm`, `random_forest`, `logis
 
 ### Repository Layout
 ```text
-Report_Computational_Neuroscience.pdf    # 28-page scientific report (English, full 42-subject study)
+Report_Computational_Neuroscience.pdf    # 29-page scientific report (English, full 42-subject study)
 configs/config.yaml
 notebooks/
   main.ipynb                             # Clean English pipeline notebook (Colab / Kaggle / Local)
